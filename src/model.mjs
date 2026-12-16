@@ -9,6 +9,14 @@ import { ChatCompletionsCompatibleProvider, createProviderFromModel } from "@fut
  */
 export function createModel(spec = process.env.OMEGA_MODEL, { baseUrl: overrideBaseUrl } = {}) {
   if (spec) return createProviderFromModel(spec);
+  if (process.env.OPENROUTER_API_KEY) {
+    return new ChatCompletionsCompatibleProvider({
+      id: "openai-compatible:nemotron-free",
+      baseUrl: "https://openrouter.ai/api/v1",
+      apiKey: process.env.OPENROUTER_API_KEY,
+      model: process.env.OMEGA_OPENROUTER_MODEL || "nvidia/nemotron-3.5-super-vl:free"
+    });
+  }
   const baseUrl = overrideBaseUrl || process.env.OMEGA_BASE_URL || "http://127.0.0.1:9931/v1";
   const model = process.env.OMEGA_BASE_MODEL || "qwen";
   return new ChatCompletionsCompatibleProvider({

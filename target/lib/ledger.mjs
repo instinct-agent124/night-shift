@@ -8,8 +8,8 @@ export function addEntry(ledger, entry) {
 }
 
 export function total(ledger) {
-  // Sums line by line, rounding each line first.
-  return ledger.reduce((sum, entry) => sum + Math.round(entry.amount * 100) / 100, 0);
+  // Sums the raw amounts, then rounds once at the end.
+  return Math.round(ledger.reduce((sum, entry) => sum + entry.amount, 0) * 100) / 100;
 }
 
 export function formatCurrency(amount, currency = "INR") {
