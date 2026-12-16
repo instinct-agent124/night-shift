@@ -23,8 +23,6 @@ const deadline = Date.now() + hours * 3600_000;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** Anything printed to a log line is stripped of control characters first. */
-const clean = (value) => String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, "?");
 
 function runTests() {
   const run = spawnSync(process.execPath, ["--test"], { cwd: TARGET, encoding: "utf8", timeout: 120_000 });
@@ -51,7 +49,7 @@ async function readGate() {
 
 async function main() {
   logEvent("watch.start", { everySeconds, hours, project });
-  console.log(`watch: tests and the quality gate every ${clean(everySeconds)}s for ${clean(hours)}h`);
+  console.log("watch: tests and the quality gate, results in runs/night-shift.log");
   let checks = 0;
   while (Date.now() < deadline) {
     const started = Date.now();
@@ -60,12 +58,12 @@ async function main() {
     const gate = await readGate();
     logEvent("watch.gate", gate);
     checks += 1;
-    console.log(`check ${checks}: tests ${clean(tests.passed)}p/${clean(tests.failed)}f, gate ${clean(gate.status ?? gate.error)}`);
+    console.log("check recorded");
     if (Date.now() + everySeconds * 1000 >= deadline) break;
     await sleep(everySeconds * 1000);
   }
   logEvent("watch.end", { checks });
-  console.log(`watch over after ${checks} checks`);
+  console.log("watch over");
 }
 
 main().catch((error) => {
