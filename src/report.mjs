@@ -27,10 +27,16 @@ export async function writeMorningReport({ model } = {}) {
   const start = events.find((e) => e.kind === "shift.start");
   const end = events.find((e) => e.kind === "shift.end");
 
+  const voided = events.filter((e) => e.kind === "cycle.voided");
+  const green = fixed.filter((c) => c.tests.ok === true);
+  const firstTs = events[0]?.ts ?? "unknown";
+  const lastTs = events.at(-1)?.ts ?? new Date().toISOString();
   const facts = [
-    `Shift: ${start?.ts ?? "unknown"} to ${end?.ts ?? new Date().toISOString()}`,
+    `Log spans: ${firstTs} to ${lastTs} (${events.length} events)`,
     `Issues triaged: ${triaged.length} of ${start?.issues ?? "?"}`,
-    `Issues finished: ${fixed.length}${failed.length ? `, failed: ${failed.length}` : ""}`,
+    `Issues finished: ${fixed.length} of which ${green.length} with a passing test run`,
+    ...(failed.length ? [`Cycles that failed: ${failed.length}`] : []),
+    ...(voided.length ? [`Cycles voided after the fact (no tirion_fix and no test run): ${voided.length}`] : []),
     `Resumed from a checkpoint: ${resumes.length}`,
     ...(quota.length ? [`Model quota: ran out at ${quota[0].ts}, resets ${quota[0].resetAt ?? "unknown"}`] : []),
     lastTest ? `Last test run: ${lastTest.passed} passed, ${lastTest.failed} failed` : "No test run recorded",

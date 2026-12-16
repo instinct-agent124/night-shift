@@ -1,0 +1,2 @@
+{"ts": "2026-12-16T20:25:33.746Z", "issueId": 12, "type": "bug", "priority": "p1", "plan": "Change total() to sum the raw line amounts first and apply rounding only to the final sum."}
+{"ts": "2026-12-16T20:42:28.501Z", "issueId": 13, "type": "bug", "priority": "p1", "plan": "Add thousands separators to formatCurrency for large numbers and handle undefined input without throwing."}
