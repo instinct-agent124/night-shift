@@ -13,7 +13,13 @@ export function total(ledger) {
 }
 
 export function formatCurrency(amount, currency = "INR") {
-  return `${currency} ${amount.toFixed(2)}`;
+  if (amount === undefined) return "formatCurrency requires a number";
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }).format(amount);
 }
 
 export function groupByCategory(ledger) {

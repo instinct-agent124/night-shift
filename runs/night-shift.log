@@ -20,3 +20,51 @@
 {"ts":"2026-12-16T20:25:39.754Z","kind":"checkpoint","issue":13,"superstep":1}
 {"ts":"2026-12-16T20:25:47.034Z","kind":"checkpoint","issue":13,"superstep":2}
 {"ts":"2026-12-16T20:26:02.887Z","kind":"checkpoint","issue":13,"superstep":3}
+{"ts":"2026-12-16T20:38:32.461Z","kind":"shift.start","hours":0.03,"cycleMinutes":1,"model":"openai-compatible:nemotron-free","issues":6,"resumed":true}
+{"ts":"2026-12-16T20:38:32.473Z","kind":"cycle.start","issue":13,"title":"formatCurrency drops the amount for large numbers","resumed":true}
+{"ts":"2026-12-16T20:40:58.752Z","kind":"note","line":"issue 13 resume abandoned: the checkpointed fixer instruction named src/utils/currency.ts, a path the project does not have. Checkpoint cleared, issue 13 restarted with the project file list in the fixer prompt."}
+{"ts":"2026-12-16T20:40:59.804Z","kind":"shift.start","hours":0.02,"cycleMinutes":0.5,"model":"openai-compatible:nemotron-free","issues":6,"resumed":true}
+{"ts":"2026-12-16T20:40:59.811Z","kind":"cycle.start","issue":13,"title":"formatCurrency drops the amount for large numbers","resumed":false}
+{"ts":"2026-12-16T20:40:59.817Z","kind":"checkpoint","issue":13,"superstep":0}
+{"ts":"2026-12-16T20:40:59.819Z","kind":"tool.list_issues","count":6}
+{"ts":"2026-12-16T20:40:59.821Z","kind":"checkpoint","issue":13,"superstep":1}
+{"ts":"2026-12-16T20:41:05.998Z","kind":"checkpoint","issue":13,"superstep":2}
+{"ts":"2026-12-16T20:41:23.070Z","kind":"checkpoint","issue":13,"superstep":3}
+{"ts":"2026-12-16T20:42:28.409Z","kind":"tool.tirion_fix","ms":65338,"code":0,"instruction":"In lib/ledger.mjs, rewrite formatCurrency to use Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 2, maximumFractionDigit"}
+{"ts":"2026-12-16T20:42:28.411Z","kind":"checkpoint","issue":13,"superstep":4}
+{"ts":"2026-12-16T20:42:28.498Z","kind":"tool.run_tests","ok":true,"passed":7,"failed":0}
+{"ts":"2026-12-16T20:42:28.499Z","kind":"checkpoint","issue":13,"superstep":5}
+{"ts":"2026-12-16T20:42:28.501Z","kind":"checkpoint","issue":13,"superstep":6}
+{"ts":"2026-12-16T20:42:28.501Z","kind":"checkpoint","issue":13,"superstep":6}
+{"ts":"2026-12-16T20:42:28.502Z","kind":"cycle.done","issue":13,"ms":88691,"answer":"{\"ok\":true,\"passed\":7,\"failed\":0,\"tail\":\"  duration_ms: 0.290001\\n  type: 'test'\\n  ...\\n1..7\\n# tests 7\\n# suites 0\\n# pass 7\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 63.856549\"}"}
+{"ts":"2026-12-16T20:42:28.502Z","kind":"shift.end","completed":[12,13],"issues":5}
+{"ts":"2026-12-16T20:43:11.433Z","kind":"shift.start","hours":0.02,"cycleMinutes":0.5,"model":"openai-compatible:nemotron-free","issues":6,"resumed":true}
+{"ts":"2026-12-16T20:43:11.439Z","kind":"cycle.start","issue":14,"title":"Document what summarise() prints, line by line","resumed":false}
+{"ts":"2026-12-16T20:43:11.446Z","kind":"checkpoint","issue":14,"superstep":0}
+{"ts":"2026-12-16T20:43:11.448Z","kind":"tool.list_issues","count":6}
+{"ts":"2026-12-16T20:43:11.449Z","kind":"checkpoint","issue":14,"superstep":1}
+{"ts":"2026-12-16T20:43:11.620Z","kind":"checkpoint","issue":14,"superstep":2}
+{"ts":"2026-12-16T20:43:11.624Z","kind":"cycle.done","issue":14,"ms":185,"answer":"{\"error\":\"Model provider openai-compatible:nemotron-free failed: 429 {\\\"error\\\":{\\\"message\\\":\\\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\\\",\\\"code\\\":429,\\\"metadata\\\":{\\\"headers\\\":{\\\"X-RateLimit-Limit\\\":\\\"50\\\",\\\"X-RateLimit-Remaining\\\":\\\"0\\\",\\\"X-RateLimit-Res"}
+{"ts":"2026-12-16T20:43:41.627Z","kind":"cycle.start","issue":15,"title":"groupByCategory loses entries whose category is an empty string","resumed":false}
+{"ts":"2026-12-16T20:43:41.629Z","kind":"checkpoint","issue":15,"superstep":0}
+{"ts":"2026-12-16T20:43:41.629Z","kind":"tool.list_issues","count":6}
+{"ts":"2026-12-16T20:43:41.630Z","kind":"checkpoint","issue":15,"superstep":1}
+{"ts":"2026-12-16T20:43:41.700Z","kind":"checkpoint","issue":15,"superstep":2}
+{"ts":"2026-12-16T20:43:41.702Z","kind":"cycle.done","issue":15,"ms":75,"answer":"{\"error\":\"Model provider openai-compatible:nemotron-free failed: 429 {\\\"error\\\":{\\\"message\\\":\\\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\\\",\\\"code\\\":429,\\\"metadata\\\":{\\\"headers\\\":{\\\"X-RateLimit-Limit\\\":\\\"50\\\",\\\"X-RateLimit-Remaining\\\":\\\"0\\\",\\\"X-RateLimit-Res"}
+{"ts":"2026-12-16T20:44:11.704Z","kind":"cycle.start","issue":16,"title":"Should total() throw on an empty ledger?","resumed":false}
+{"ts":"2026-12-16T20:44:11.705Z","kind":"checkpoint","issue":16,"superstep":0}
+{"ts":"2026-12-16T20:44:11.705Z","kind":"tool.list_issues","count":6}
+{"ts":"2026-12-16T20:44:11.706Z","kind":"checkpoint","issue":16,"superstep":1}
+{"ts":"2026-12-16T20:44:11.753Z","kind":"checkpoint","issue":16,"superstep":2}
+{"ts":"2026-12-16T20:44:11.754Z","kind":"cycle.done","issue":16,"ms":50,"answer":"{\"error\":\"Model provider openai-compatible:nemotron-free failed: 429 {\\\"error\\\":{\\\"message\\\":\\\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\\\",\\\"code\\\":429,\\\"metadata\\\":{\\\"headers\\\":{\\\"X-RateLimit-Limit\\\":\\\"50\\\",\\\"X-RateLimit-Remaining\\\":\\\"0\\\",\\\"X-RateLimit-Res"}
+{"ts":"2026-12-16T20:44:23.433Z","kind":"shift.end","completed":[12,13,14,15,16],"issues":4,"reason":"deadline-or-backlog"}
+{"ts":"2026-12-16T20:44:40.260Z","kind":"note","line":"Correction: the cycles for issues 14, 15 and 16 were logged as done with a 0 ms runtime. They were not fixes. The workflow returned the model 429 as an agent answer and the loop counted it as a finished issue. Those three are reset to open, their checkpoints deleted, and a cycle now only counts when the run reaches the test step and returns a pass/fail result."}
+{"ts":"2026-12-16T20:44:41.370Z","kind":"shift.start","hours":0.02,"cycleMinutes":0.5,"model":"openai-compatible:nemotron-free","issues":6,"resumed":true}
+{"ts":"2026-12-16T20:44:41.377Z","kind":"cycle.start","issue":14,"title":"Document what summarise() prints, line by line","resumed":false}
+{"ts":"2026-12-16T20:44:41.383Z","kind":"checkpoint","issue":14,"superstep":0}
+{"ts":"2026-12-16T20:44:41.386Z","kind":"tool.list_issues","count":6}
+{"ts":"2026-12-16T20:44:41.387Z","kind":"checkpoint","issue":14,"superstep":1}
+{"ts":"2026-12-16T20:44:41.552Z","kind":"checkpoint","issue":14,"superstep":2}
+{"ts":"2026-12-16T20:44:41.555Z","kind":"cycle.error","issue":14,"error":"Model provider openai-compatible:nemotron-free failed: 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1797465600000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), o"}
+{"ts":"2026-12-16T20:44:41.556Z","kind":"model.quota_exhausted","model":"openai-compatible:nemotron-free","resetAt":"2026-12-17T00:00:00.000Z","issueLeftOpen":14}
+{"ts":"2026-12-16T20:44:41.556Z","kind":"shift.end","completed":[12,13],"issues":4,"reason":"model-quota"}

@@ -46,6 +46,21 @@ export function createTools({ issueDir = join(RUNS, "work") } = {}) {
     }
   });
 
+  const recordTriage = tool({
+    name: "record_triage",
+    description: "Record the scout's triage verdict in the night's log. Takes the scout's answer as written.",
+    inputSchema: { issueId: "string", verdict: "string" },
+    execute: ({ issueId, verdict }) => {
+      let parsed = null;
+      try { parsed = JSON.parse(String(verdict)); } catch { parsed = null; }
+      const row = { issueId, type: parsed?.type ?? "unparsed", priority: parsed?.priority ?? "unparsed", plan: parsed?.plan ?? "" };
+      ensure(RUNS);
+      appendFileSync(join(RUNS, "triage.jsonl"), JSON.stringify({ ts: nowIso(), ...row }) + "\n");
+      logEvent("tool.save_triage", row);
+      return { saved: true, ...row };
+    }
+  });
+
   const readFileTool = tool({
     name: "read_target_file",
     description: "Read one file of the maintained project (paths relative to target/).",
@@ -121,7 +136,7 @@ export function createTools({ issueDir = join(RUNS, "work") } = {}) {
     description: "Run the maintained project's test suite and return pass or fail with the tail of the output.",
     inputSchema: {},
     execute: () => {
-      const run = spawnSync(process.execPath, ["--test", "test"], { cwd: TARGET, encoding: "utf8", timeout: 300_000 });
+      const run = spawnSync(process.execPath, ["--test"], { cwd: TARGET, encoding: "utf8", timeout: 300_000 });
       const output = `${run.stdout || ""}${run.stderr || ""}`;
       const passMatch = /^# pass (\d+)/m.exec(output);
       const failMatch = /^# fail (\d+)/m.exec(output);
@@ -143,5 +158,5 @@ export function createTools({ issueDir = join(RUNS, "work") } = {}) {
     execute: ({ line }) => { logEvent("note", { line }); return { written: true, line }; }
   });
 
-  return [listIssues, saveTriage, readFileTool, tirionPatch, tirionFix, runTests, writeNote];
+  return [listIssues, saveTriage, recordTriage, readFileTool, tirionPatch, tirionFix, runTests, writeNote];
 }

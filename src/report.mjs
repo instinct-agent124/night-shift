@@ -18,10 +18,11 @@ const readLog = () => {
 export async function writeMorningReport({ model } = {}) {
   const events = readLog();
   const triaged = events.filter((e) => e.kind === "tool.save_triage");
-  const fixed = events.filter((e) => e.kind === "cycle.done");
+  const fixed = events.filter((e) => e.kind === "cycle.done" && e.tests && typeof e.tests.ok === "boolean");
   const failed = events.filter((e) => e.kind === "cycle.error");
   const tests = events.filter((e) => e.kind === "tool.run_tests");
   const resumes = events.filter((e) => e.kind === "cycle.start" && e.resumed);
+  const quota = events.filter((e) => e.kind === "model.quota_exhausted");
   const lastTest = tests.at(-1);
   const start = events.find((e) => e.kind === "shift.start");
   const end = events.find((e) => e.kind === "shift.end");
@@ -31,6 +32,7 @@ export async function writeMorningReport({ model } = {}) {
     `Issues triaged: ${triaged.length} of ${start?.issues ?? "?"}`,
     `Issues finished: ${fixed.length}${failed.length ? `, failed: ${failed.length}` : ""}`,
     `Resumed from a checkpoint: ${resumes.length}`,
+    ...(quota.length ? [`Model quota: ran out at ${quota[0].ts}, resets ${quota[0].resetAt ?? "unknown"}`] : []),
     lastTest ? `Last test run: ${lastTest.passed} passed, ${lastTest.failed} failed` : "No test run recorded",
     ...triaged.slice(-6).map((t) => `#${t.issueId}: ${t.type}/${t.priority}`)
   ].join("\n");

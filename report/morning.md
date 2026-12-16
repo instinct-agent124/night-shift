@@ -1,27 +1,16 @@
 # Morning report
 
-**Morning Report: Shift 2026-12-16**
-
-**Triaged Issues:** None
-
-**Fixed Issues:** One issue was successfully resolved during the shift.
-
-**Tests Suggested:** The test results indicate that no new issues were introduced during this shift. All previous issues are being monitored and managed as before.
-
-**Resumed from Checkpoint:** No checkpoint was resumed during this shift.
-
-**No Test Run Recorded:** There have been no recorded tests run during this shift, leading to the conclusion that everything appears stable without any new issues.
-
-**Summary:** The primary task for this shift was resolving an existing issue. All previous work and monitoring of issues remain intact, with no new problems being introduced or resolved since the last check-in at 19:47.
+(the reporter could not reach the model: Model provider openai-compatible:nemotron-free failed: 429 {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit","code":429,"metadata":{"headers":{"X-RateLimit-Limit":"50","X-RateLimit-Remaining":"0","X-RateLimit-Reset":"1797465600000"},"limit_source":"openrouter_free_tier_daily","remedy_hint":"Wait for the daily reset (see X-RateLimit-Reset), or purchase credits to raise your free-model daily limit.","provider_name":null}},"user_id":"user_3Ld5jt3R12XKsGffMdU2hjgO13y"})
 
 ## Facts
 
 ```
-Shift: 2026-12-16T19:47:36.865Z to 2026-12-16T19:48:18.395Z
+Shift: 2026-12-16T20:24:37.052Z to 2026-12-16T20:42:28.502Z
 Issues triaged: 0 of 6
-Issues finished: 1
-Resumed from a checkpoint: 0
-No test run recorded
+Issues finished: 0, failed: 1
+Resumed from a checkpoint: 1
+Model quota: ran out at 2026-12-16T20:44:41.556Z, resets 2026-12-17T00:00:00.000Z
+Last test run: 7 passed, 0 failed
 ```
 
-Full log: runs/night-shift.log (13 events)
+Full log: runs/night-shift.log (70 events)

@@ -26,9 +26,16 @@ test("groups entries by category", () => {
   assert.equal(groups.food.total, 2);
 });
 
+test("formats amounts with Indian thousands separators", () => {
+  assert.equal(formatCurrency(1234567.89), "₹12,34,567.89");
+  assert.equal(formatCurrency(12.5), "₹12.50");
+});
+
+test("returns a clear message for undefined input", () => {
+  assert.equal(formatCurrency(undefined), "formatCurrency requires a number");
+});
+
 test("summarise prints a total and one line per category", () => {
   const text = summarise([{ amount: 10, category: "travel" }, { amount: 2.5, category: "food" }]);
-  assert.match(text, /^Total: INR 12\.50/);
-  assert.match(text, /travel: INR 10\.00/);
-  assert.match(text, /food: INR 2\.50/);
+  assert.equal(text, "Total: ₹12.50\ntravel: ₹10.00\nfood: ₹2.50");
 });

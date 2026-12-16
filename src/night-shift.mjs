@@ -36,7 +36,7 @@ const writeState = (state) => {
 const readState = () => (existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")) : null);
 
 async function main() {
-  if (!process.env.OMEGA_MODEL) {
+  if (!process.env.OMEGA_MODEL && !process.env.OPENROUTER_API_KEY) {
     const local = await ensureLocalModel({ log: logEvent });
     if (local.started) logEvent("model.ready", { baseUrl: local.baseUrl });
   }
@@ -49,6 +49,7 @@ async function main() {
   console.log(`night shift: ${backlog.length} issues, ${hours}h, model ${model.id}`);
 
   const queue = backlog.filter((i) => !done.has(i.number));
+  let quotaHit = false;
   let index = 0;
 
   while (Date.now() < deadline && index < queue.length) {
@@ -70,19 +71,38 @@ async function main() {
       const result = checkpoint?.checkpoint
         ? await runner.resume(workflow, { input }, { checkpoint: checkpoint.checkpoint })
         : await runner.run(workflow, { input });
+      const raw = typeof result?.output === "string" ? result.output : JSON.stringify(result?.output ?? "");
+      // A cycle only counts when the workflow reached the test step. An agent failure surfaces here as
+      // the node's content, so an issue is never marked finished on the strength of an error message.
+      let final = null;
+      try { final = JSON.parse(raw); } catch { final = null; }
+      if (!final || typeof final.ok !== "boolean") {
+        throw new Error(final?.error ? String(final.error) : `the workflow ended without a test result: ${raw.slice(0, 300)}`);
+      }
       done.add(issue.number);
-      logEvent("cycle.done", { issue: issue.number, ms: Date.now() - started, answer: String(result?.output ?? "").slice(0, 400) });
+      logEvent("cycle.done", { issue: issue.number, ms: Date.now() - started, tests: { ok: final.ok, passed: final.passed, failed: final.failed }, answer: raw.slice(0, 400) });
       writeState({ issue: issue.number, index, completed: [...done], lastFinishedAt: new Date().toISOString() });
       console.log(`#${issue.number} done in ${Math.round((Date.now() - started) / 1000)}s`);
     } catch (error) {
-      logEvent("cycle.error", { issue: issue.number, error: String(error?.message || error).slice(0, 500) });
-      console.error(`#${issue.number} failed: ${error?.message || error}`);
+      const message = String(error?.message || error);
+      logEvent("cycle.error", { issue: issue.number, error: message.slice(0, 500) });
+      console.error(`#${issue.number} failed: ${message}`);
+      if (/429|rate limit|free-models-per-day/i.test(message)) {
+        const reset = /X-RateLimit-Reset":"(\d+)/.exec(message);
+        logEvent("model.quota_exhausted", {
+          model: model.id,
+          resetAt: reset ? new Date(Number(reset[1])).toISOString() : null,
+          issueLeftOpen: issue.number
+        });
+        quotaHit = true;
+        break;
+      }
     }
     index += 1;
     if (index < queue.length && Date.now() < deadline) await sleep(Math.min(cycleMinutes * 60_000, Math.max(0, deadline - Date.now())));
   }
 
-  logEvent("shift.end", { completed: [...done], issues: queue.length });
+  logEvent("shift.end", { completed: [...done], issues: queue.length, reason: quotaHit ? "model-quota" : "deadline-or-backlog" });
   appendFileSync(join(RUNS, "night-shift.log"), "");
   const { writeMorningReport } = await import("./report.mjs");
   await writeMorningReport({ model });
