@@ -18,6 +18,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, "runs", "night-shift.log")
 OUT = os.path.join(ROOT, "demo", "night-shift-demo.mp4")
+GATE_SHOT = os.path.join(ROOT, "demo", "sonarqube-gate.png")
+GATE_SECONDS = 7.0
 
 W, H, FPS = 1280, 720, 10
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -137,7 +139,9 @@ def draw_base(now_label, progress, subtitle):
 
 def render():
     events = [json.loads(line) for line in open(LOG) if line.strip()]
-    sched, total = build_schedule(events)
+    sched, replay_end = build_schedule(events)
+    sonar_end = replay_end + GATE_SECONDS if os.path.exists(GATE_SHOT) else replay_end
+    total = sonar_end + ENDCARD
     counts = {"done": 0, "green": 0, "tests": None, "resumed": 0, "quota": None, "voided": 0}
     for e in events:
         if e["kind"] == "cycle.done":
@@ -177,6 +181,14 @@ def render():
             d.text((60, 340), "This is a replay of runs/night-shift.log.", font=f_body, fill=BLUE)
             d.text((60, 362), "Every line is a real event with its own timestamp. Long gaps are compressed.", font=f_body, fill=DIM)
             d.text((60, 384), f"{len(events)} events, {ist(events[0]['ts']).strftime('%d %b %H:%M')} to {ist(events[-1]['ts']).strftime('%d %b %H:%M')} IST", font=f_body, fill=DIM)
+        elif sonar_end > replay_end and t >= replay_end and t <= sonar_end:
+            img = Image.new("RGB", (W, H), BG)
+            d = ImageDraw.Draw(img)
+            shot = Image.open(GATE_SHOT).convert("RGB")
+            shot.thumbnail((W - 80, H - 150))
+            img.paste(shot, ((W - shot.width) // 2, 70))
+            d.text((40, H - 62), "SonarQube Cloud, main branch, commit e3e7bc6: quality gate Passed, 0 new issues", font=f_body, fill=GREEN)
+            d.text((40, H - 40), "Screenshot of the project dashboard, taken during the night shift.", font=f_small, fill=DIM)
         elif t > total - ENDCARD:
             img, d = draw_base("", 1.0, "replay of runs/night-shift.log")
             d.text((60, 150), "What the log says", font=f_head, fill=FG)
