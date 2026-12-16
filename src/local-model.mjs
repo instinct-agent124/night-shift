@@ -5,9 +5,27 @@
  * same endpoint Tirion lists as its local llama.cpp provider. The child is killed when the shift ends.
  */
 import { spawn } from "node:child_process";
+import { existsSync, statSync } from "node:fs";
+import { dirname, isAbsolute, join, resolve } from "node:path";
 
 const BASE = process.env.OMEGA_BASE_URL || "http://127.0.0.1:9931/v1";
-const MODEL_PATH = process.env.OMEGA_LOCAL_MODEL || "/tmp/qwen.gguf";
+
+/**
+ * Where the .gguf file lives. The default sits inside the project, not in /tmp: a world-writable
+ * directory lets any local user swap the weights under us. An override is checked for the same thing.
+ */
+function modelPath() {
+  const override = process.env.OMEGA_LOCAL_MODEL;
+  const full = override ? (isAbsolute(override) ? resolve(override) : null) : join(process.cwd(), "runs", "models", "qwen.gguf");
+  if (!full) throw new Error("OMEGA_LOCAL_MODEL must be an absolute path");
+  const dir = dirname(full);
+  if (existsSync(dir) && statSync(dir).mode & 0o002) {
+    throw new Error(`${dir} is world-writable; keep the model in a directory only this user can write`);
+  }
+  return full;
+}
+
+const MODEL_PATH = modelPath();
 
 const up = async () => {
   try {
@@ -20,6 +38,9 @@ const up = async () => {
 
 export async function ensureLocalModel({ log = () => {} } = {}) {
   if (await up()) return { started: false, baseUrl: BASE };
+  if (!existsSync(MODEL_PATH)) {
+    throw new Error(`no local model at ${MODEL_PATH}. Set OMEGA_LOCAL_MODEL to a .gguf file, or set a provider key instead.`);
+  }
   const port = new URL(BASE).port || "9931";
   const child = spawn(process.env.PYTHON || "python3", [
     "-m", "llama_cpp.server",

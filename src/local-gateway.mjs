@@ -13,6 +13,9 @@ const PORT = Number(process.env.PORT || 8787);
 const UPSTREAM = process.env.UPSTREAM || "https://text.pollinations.ai/openai";
 const UPSTREAM_MODEL = process.env.UPSTREAM_MODEL || "openai";
 
+/** Anything that reaches a log line is stripped of control characters first. */
+const clean = (value) => String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, "?");
+
 export function startGateway({ port = Number(process.env.PORT || 0), upstream = UPSTREAM, upstreamModel = UPSTREAM_MODEL } = {}) {
 const server = createServer(async (req, res) => {
   if (req.url?.startsWith("/v1/models") || req.url?.startsWith("/models")) {
@@ -28,7 +31,9 @@ const server = createServer(async (req, res) => {
   for await (const chunk of req) chunks.push(chunk);
   let body = {};
   try { body = JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}"); } catch { body = {}; }
-  if (process.env.GATEWAY_LOG) console.log("IN", req.method, req.url, "model=", body.model, "stream=", body.stream, "keys=", Object.keys(body).join(","));
+  if (process.env.GATEWAY_LOG) {
+    console.log("IN", clean(req.method), clean(req.url), "model=", clean(body.model), "stream=", clean(body.stream), "keys=", clean(Object.keys(body).join(",")));
+  }
   // Forward only the fields the upstream understands; the rest are what makes it pick a route it refuses.
   body = {
     model: upstreamModel,
