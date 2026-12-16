@@ -10,6 +10,7 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createModel } from "./model.mjs";
+import { ensureLocalModel } from "./local-model.mjs";
 import { RUNS, logEvent } from "./tools.mjs";
 import { createRunner, readCheckpoint } from "./runner.mjs";
 import { issueWorkflow } from "./workflow.mjs";
@@ -35,16 +36,11 @@ const writeState = (state) => {
 const readState = () => (existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")) : null);
 
 async function main() {
-  let model;
-  if (process.env.OMEGA_MODEL) {
-    model = createModel();
-  } else {
-    // No provider key: run against the local gateway, which forwards to a keyless OpenAI-compatible endpoint.
-    const { startGateway } = await import("./local-gateway.mjs");
-    const gateway = await startGateway();
-    model = createModel(undefined, { baseUrl: gateway.url });
-    logEvent("gateway.start", { url: gateway.url });
+  if (!process.env.OMEGA_MODEL) {
+    const local = await ensureLocalModel({ log: logEvent });
+    if (local.started) logEvent("model.ready", { baseUrl: local.baseUrl });
   }
+  const model = createModel();
   const backlog = JSON.parse(readFileSync(join(process.cwd(), backlogPath), "utf8"));
   const previous = readState();
   const done = new Set(previous?.completed || []);

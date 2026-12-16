@@ -13,7 +13,7 @@ const PORT = Number(process.env.PORT || 8787);
 const UPSTREAM = process.env.UPSTREAM || "https://text.pollinations.ai/openai";
 const UPSTREAM_MODEL = process.env.UPSTREAM_MODEL || "openai";
 
-export function startGateway({ port = Number(process.env.PORT || 8787), upstream = UPSTREAM, upstreamModel = UPSTREAM_MODEL } = {}) {
+export function startGateway({ port = Number(process.env.PORT || 0), upstream = UPSTREAM, upstreamModel = UPSTREAM_MODEL } = {}) {
 const server = createServer(async (req, res) => {
   if (req.url?.startsWith("/v1/models") || req.url?.startsWith("/models")) {
     res.writeHead(200, { "content-type": "application/json" });
@@ -28,8 +28,15 @@ const server = createServer(async (req, res) => {
   for await (const chunk of req) chunks.push(chunk);
   let body = {};
   try { body = JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}"); } catch { body = {}; }
-  if (process.env.GATEWAY_LOG) console.log("IN", req.method, req.url, "model=", body.model, "stream=", body.stream);
-  body.model = upstreamModel;
+  if (process.env.GATEWAY_LOG) console.log("IN", req.method, req.url, "model=", body.model, "stream=", body.stream, "keys=", Object.keys(body).join(","));
+  // Forward only the fields the upstream understands; the rest are what makes it pick a route it refuses.
+  body = {
+    model: upstreamModel,
+    messages: body.messages,
+    stream: Boolean(body.stream),
+    ...(body.tools ? { tools: body.tools } : {}),
+    ...(body.tool_choice ? { tool_choice: body.tool_choice } : {})
+  };
   delete body.stream_options;
   if (body.stream) body.stream = true;
 
@@ -63,7 +70,12 @@ const server = createServer(async (req, res) => {
   }
 });
 
-  return new Promise((resolve) => server.listen(port, "127.0.0.1", () => resolve({ server, url: `http://127.0.0.1:${port}` })));
+  return new Promise((resolve) =>
+    server.listen(port, "127.0.0.1", () => {
+      const actual = server.address().port;
+      resolve({ server, url: `http://127.0.0.1:${actual}`, port: actual });
+    })
+  );
 }
 
 if (process.argv[1]?.endsWith("local-gateway.mjs")) {

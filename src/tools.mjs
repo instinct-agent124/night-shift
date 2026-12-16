@@ -69,7 +69,7 @@ export function createTools({ issueDir = join(RUNS, "work") } = {}) {
         logEvent("tool.tirion_patch.cached", { task: task.slice(0, 120) });
         return JSON.parse(readFileSync(cacheFile, "utf8"));
       }
-      const run = spawnSync(process.env.TIRION_BIN || "tirion",
+      const run = spawnSync(process.env.TIRION_BIN || "/home/sandbox/.local/bin/tirion",
         ["--prompt", task, "--cd", TARGET, "--allow-network", "--format", "result-json"],
         { encoding: "utf8", timeout: 900_000, env: { ...process.env } });
       const out = (run.stdout || "").slice(-4000);
@@ -78,6 +78,37 @@ export function createTools({ issueDir = join(RUNS, "work") } = {}) {
       if (run.error) throw new Error(`tirion did not run: ${run.error.message}`);
       if (run.status !== 0) throw new Error(`tirion exited ${run.status}: ${err}`);
       const result = { task, exitCode: run.status, output: out };
+      writeFileSync(cacheFile, JSON.stringify(result));
+      return result;
+    }
+  });
+
+  const tirionFix = tool({
+    name: "tirion_fix",
+    description: "Hand one instruction to Tirion, the coding agent, in the maintained project, and wait for the change.",
+    inputSchema: { instruction: "string" },
+    execute: ({ instruction }) => {
+      if (/^NO_CHANGE/i.test(String(instruction).trim())) {
+        logEvent("tool.tirion_fix.skipped", { reason: String(instruction).slice(0, 200) });
+        return { changed: false, reason: String(instruction).slice(0, 400) };
+      }
+      const started = Date.now();
+      const cacheDir = join(RUNS, "tirion-cache");
+      ensure(cacheDir);
+      const cacheFile = join(cacheDir, createHash("sha256").update(instruction).digest("hex") + ".json");
+      if (existsSync(cacheFile)) {
+        logEvent("tool.tirion_fix.cached", { instruction: instruction.slice(0, 120) });
+        return JSON.parse(readFileSync(cacheFile, "utf8"));
+      }
+      const run = spawnSync(process.env.TIRION_BIN || "/home/sandbox/.local/bin/tirion",
+        ["--prompt", instruction, "--cd", TARGET, "--allow-network", "--format", "result-json"],
+        { encoding: "utf8", timeout: 900_000, env: { ...process.env } });
+      const out = (run.stdout || "").slice(-3000);
+      const err = (run.stderr || "").slice(-1500);
+      logEvent("tool.tirion_fix", { ms: Date.now() - started, code: run.status, instruction: instruction.slice(0, 160) });
+      if (run.error) throw new Error(`tirion did not run: ${run.error.message}`);
+      if (run.status !== 0) throw new Error(`tirion exited ${run.status}: ${err}`);
+      const result = { changed: true, exitCode: run.status, answer: out };
       writeFileSync(cacheFile, JSON.stringify(result));
       return result;
     }
@@ -110,5 +141,5 @@ export function createTools({ issueDir = join(RUNS, "work") } = {}) {
     execute: ({ line }) => { logEvent("note", { line }); return { written: true, line }; }
   });
 
-  return [listIssues, saveTriage, readFileTool, tirionPatch, runTests, writeNote];
+  return [listIssues, saveTriage, readFileTool, tirionPatch, tirionFix, runTests, writeNote];
 }

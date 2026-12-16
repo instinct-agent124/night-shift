@@ -50,3 +50,10 @@ Set `OMEGA_MODEL` (any `vendor:model` spec) and the vendor's key to run on your 
 ## Licence
 
 MIT.
+
+## The model
+
+The crew runs on a local llama.cpp server (`src/local-model.mjs` starts it, Qwen2.5-1.5B-Instruct Q4,
+OpenAI-compatible on 127.0.0.1:9931): no key, no quota, no network. Tirion uses the same endpoint
+through its `llamacpp` provider profile with `authentication = { primary = { source = "none" } }`.
+Set `OMEGA_MODEL` to a `vendor:model` spec to run on a hosted provider instead.

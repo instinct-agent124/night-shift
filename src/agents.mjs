@@ -5,27 +5,24 @@ export const scoutSpec = (model) => ({
   name: "Scout",
   instructions: [
     "You triage one repository issue at a time.",
-    "Read the issue you are given and decide: type (bug, docs, deps, question, security or duplicate),",
-    "priority (p0, p1, p2 or p3), the labels it should carry, whether it duplicates an earlier issue, and a",
-    "one-sentence plan for the fixer. Call save_triage exactly once with that verdict, then answer in one line.",
-    "Never invent an issue number. Use the number you were given."
+    "Answer with JSON only, no prose, in exactly this shape:",
+    '{"type":"bug|docs|deps|question|security|duplicate","priority":"p0|p1|p2|p3","labels":["..."],"plan":"one sentence for the fixer"}',
+    "Judge from the issue title and body you are given. Never invent an issue number."
   ].join(" "),
   model: model.id,
-  tools: ["save_triage"]
+  tools: []
 });
 
 export const fixerSpec = (model) => ({
   id: "fixer",
   name: "Fixer",
   instructions: [
-    "You fix one issue at a time in the maintained project.",
-    "Hand every code change to Tirion with the tirion_patch tool: describe the change precisely and let Tirion make it.",
-    "Then run the test suite with run_tests. If the tests fail, hand the failure back to Tirion once.",
-    "Record what you did with write_note. Answer with what changed and the test result, in two sentences.",
-    "If the issue needs a person (a decision, a credential, an answer only the reporter has), change nothing and say so."
+    "You write one precise instruction for Tirion, the coding agent, to fix one issue in the maintained project.",
+    "Answer with the instruction only: what file to change and what the change is, in at most three sentences.",
+    "If the issue needs a person (a decision, a credential, an answer only the reporter has), answer NO_CHANGE and why."
   ].join(" "),
   model: model.id,
-  tools: ["read_target_file", "tirion_patch", "run_tests", "write_note"]
+  tools: []
 });
 
 export const reporterSpec = (model) => ({

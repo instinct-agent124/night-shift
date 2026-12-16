@@ -18,8 +18,9 @@ export function issueWorkflow(model, { scout, fixer }) {
       agentStep("fixer", fixer, {
         input:
           "Issue #{{input.issueNumber}}: {{input.issueTitle}}\n\nBody: {{input.issueBody}}\n\n" +
-          "The scout's plan: {{nodes.scout.content}}\n\nThe project is in target/. Fix it, then run the tests."
+          "The scout's verdict: {{nodes.scout.content}}\n\nWrite Tirion's instruction."
       }),
+      toolStep("patch", "tirion_fix", { arguments: { instruction: "{{nodes.fixer.content}}" } }),
       toolStep("tests", "run_tests", { arguments: {} }),
       outputStep("final", { inputFrom: "nodes.tests.content" })
     ]
