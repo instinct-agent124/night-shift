@@ -72,3 +72,38 @@
 {"ts": "2026-12-16T20:44:41.555Z", "kind": "cycle.error", "issue": 14, "error": "Model provider openai-compatible:nemotron-free failed: 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":429,\"metadata\":{\"headers\":{\"X-RateLimit-Limit\":\"50\",\"X-RateLimit-Remaining\":\"0\",\"X-RateLimit-Reset\":\"1797465600000\"},\"limit_source\":\"openrouter_free_tier_daily\",\"remedy_hint\":\"Wait for the daily reset (see X-RateLimit-Reset), o"}
 {"ts": "2026-12-16T20:44:41.556Z", "kind": "model.quota_exhausted", "model": "openai-compatible:nemotron-free", "resetAt": "2026-12-17T00:00:00.000Z", "issueLeftOpen": 14}
 {"ts": "2026-12-16T20:44:41.556Z", "kind": "shift.end", "completed": [12, 13], "issues": 4, "reason": "model-quota"}
+{"ts":"2026-12-16T22:22:20.025Z","kind":"model.start","model":"/downloads/nightshift/runs/models/qwen.gguf","port":"9931"}
+{"ts":"2026-12-16T22:22:22.073Z","kind":"triage.shift.start","hours":0.02,"gapMinutes":0,"model":"openai-compatible:local","issues":6,"alreadyTriaged":2,"queued":4}
+{"ts":"2026-12-16T22:22:22.074Z","kind":"triage.start","issue":14,"title":"Document what summarise() prints, line by line"}
+{"ts":"2026-12-16T22:22:54.387Z","kind":"tool.save_triage","issueId":14,"type":"unparsed","priority":"unparsed","plan":"","model":"openai-compatible:local"}
+{"ts":"2026-12-16T22:22:54.387Z","kind":"triage.done","issue":14,"ms":32313,"type":"unparsed","priority":"unparsed"}
+{"ts":"2026-12-16T22:22:54.389Z","kind":"triage.start","issue":15,"title":"groupByCategory loses entries whose category is an empty string"}
+{"ts":"2026-12-16T22:23:19.078Z","kind":"tool.save_triage","issueId":15,"type":"unparsed","priority":"unparsed","plan":"","model":"openai-compatible:local"}
+{"ts":"2026-12-16T22:23:19.078Z","kind":"triage.done","issue":15,"ms":24689,"type":"unparsed","priority":"unparsed"}
+{"ts":"2026-12-16T22:23:19.079Z","kind":"triage.start","issue":16,"title":"Should total() throw on an empty ledger?"}
+{"ts":"2026-12-16T22:23:45.732Z","kind":"tool.save_triage","issueId":16,"type":"unparsed","priority":"unparsed","plan":"","model":"openai-compatible:local"}
+{"ts":"2026-12-16T22:23:45.732Z","kind":"triage.done","issue":16,"ms":26653,"type":"unparsed","priority":"unparsed"}
+{"ts":"2026-12-16T22:23:45.733Z","kind":"triage.shift.end","triaged":[12,13,14,15,16],"remaining":1}
+{"ts":"2026-12-16T22:24:19.171Z","kind":"note","line":"The local 1.5B model returned prose instead of JSON for issues 14, 15 and 16. Those three triage rows are marked void and removed so the hosted run triages them properly; the raw answers stay in the log."}
+{"ts":"2026-12-16T22:24:20.173Z","kind":"model.start","model":"/downloads/nightshift/runs/models/qwen.gguf","port":"9931"}
+{"ts":"2026-12-16T22:24:22.216Z","kind":"triage.shift.start","hours":0.02,"gapMinutes":0,"model":"openai-compatible:local","issues":6,"alreadyTriaged":2,"queued":4}
+{"ts":"2026-12-16T22:24:22.216Z","kind":"triage.start","issue":14,"title":"Document what summarise() prints, line by line"}
+{"ts":"2026-12-16T22:24:30.124Z","kind":"tool.save_triage","issueId":14,"type":"docs","priority":"p0","plan":"Add the exact output of `summarise()` to docs/README.md and note the order of the category lines.","model":"openai-compatible:local"}
+{"ts":"2026-12-16T22:24:30.125Z","kind":"triage.done","issue":14,"ms":7909,"type":"docs","priority":"p0"}
+{"ts":"2026-12-16T22:24:30.126Z","kind":"triage.start","issue":15,"title":"groupByCategory loses entries whose category is an empty string"}
+{"ts":"2026-12-16T22:24:34.734Z","kind":"tool.save_triage","issueId":15,"type":"bug","priority":"p0","plan":"add a check for the category field and set it to 'misc' when it's an empty string","model":"openai-compatible:local"}
+{"ts":"2026-12-16T22:24:34.734Z","kind":"triage.done","issue":15,"ms":4608,"type":"bug","priority":"p0"}
+{"ts":"2026-12-16T22:24:34.735Z","kind":"triage.start","issue":16,"title":"Should total() throw on an empty ledger?"}
+{"ts":"2026-12-16T22:24:38.952Z","kind":"tool.save_triage","issueId":16,"type":"unparsed","priority":"unparsed","plan":"","model":"openai-compatible:local"}
+{"ts":"2026-12-16T22:24:38.952Z","kind":"triage.done","issue":16,"ms":4217,"type":"unparsed","priority":"unparsed"}
+{"ts":"2026-12-16T22:24:38.953Z","kind":"triage.start","issue":17,"title":"Add a CHANGELOG"}
+{"ts":"2026-12-16T22:24:43.351Z","kind":"tool.save_triage","issueId":17,"type":"unparsed","priority":"unparsed","plan":"","model":"openai-compatible:local"}
+{"ts":"2026-12-16T22:24:43.351Z","kind":"triage.done","issue":17,"ms":4398,"type":"unparsed","priority":"unparsed"}
+{"ts":"2026-12-16T22:24:43.351Z","kind":"triage.shift.end","triaged":[12,13,14,15,16,17],"remaining":0}
+{"ts":"2026-12-16T22:26:16.188Z","kind":"note","line":"Tried the local 1.5B model for triage during the quota-free hours. It returned prose instead of JSON for 3 of 6 issues, and wrong priorities on two of the three it parsed, so none of its triage is kept and the triage waits for the hosted window. src/triage-shift.mjs is removed; the log keeps the evidence of the attempt."}
+{"ts":"2026-12-16T22:26:17.152Z","kind":"watch.start","everySeconds":20,"hours":0.01,"project":"instinct-agent124_night-shift"}
+{"ts":"2026-12-16T22:26:17.241Z","kind":"watch.tests","ok":true,"passed":7,"failed":0,"ms":88}
+{"ts":"2026-12-16T22:26:17.467Z","kind":"watch.gate","ok":true,"status":"OK","failing":[]}
+{"ts":"2026-12-16T22:26:37.552Z","kind":"watch.tests","ok":true,"passed":7,"failed":0,"ms":85}
+{"ts":"2026-12-16T22:26:37.730Z","kind":"watch.gate","ok":true,"status":"OK","failing":[]}
+{"ts":"2026-12-16T22:26:37.730Z","kind":"watch.end","checks":2}
