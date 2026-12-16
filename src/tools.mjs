@@ -101,7 +101,9 @@ export function createTools({ issueDir = join(RUNS, "work") } = {}) {
         return JSON.parse(readFileSync(cacheFile, "utf8"));
       }
       const run = spawnSync(process.env.TIRION_BIN || "/home/sandbox/.local/bin/tirion",
-        ["--prompt", instruction, "--cd", TARGET, "--allow-network", "--format", "result-json"],
+        ["--prompt", instruction, "--cd", TARGET, "--allow-network", "--format", "result-json",
+         ...(process.env.TIRION_MODEL ? ["--build-base-model", process.env.TIRION_MODEL] : []),
+         ...(process.env.TIRION_BUILD_PROVIDER_PROFILE ? ["--build-provider-profile", process.env.TIRION_BUILD_PROVIDER_PROFILE] : [])],
         { encoding: "utf8", timeout: 900_000, env: { ...process.env } });
       const out = (run.stdout || "").slice(-3000);
       const err = (run.stderr || "").slice(-1500);

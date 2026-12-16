@@ -1,30 +1,22 @@
-{"ts":"2026-12-16T20:15:15.158Z","kind":"model.start","model":"/tmp/qwen.gguf","port":"9931"}
-{"ts":"2026-12-16T20:15:17.201Z","kind":"model.ready","baseUrl":"http://127.0.0.1:9931/v1"}
-{"ts":"2026-12-16T20:15:17.203Z","kind":"shift.start","hours":0.03,"cycleMinutes":0.1,"model":"openai-compatible:qwen","issues":6,"resumed":false}
-{"ts":"2026-12-16T20:15:17.217Z","kind":"cycle.start","issue":12,"title":"total() is a cent off when a line has three decimals","resumed":false}
-{"ts":"2026-12-16T20:15:17.224Z","kind":"checkpoint","issue":12,"superstep":0}
-{"ts":"2026-12-16T20:15:17.226Z","kind":"tool.list_issues","count":6}
-{"ts":"2026-12-16T20:15:17.227Z","kind":"checkpoint","issue":12,"superstep":1}
-{"ts":"2026-12-16T20:15:48.373Z","kind":"checkpoint","issue":12,"superstep":2}
-{"ts":"2026-12-16T20:15:59.063Z","kind":"checkpoint","issue":12,"superstep":3}
-{"ts":"2026-12-16T20:16:11.516Z","kind":"tool.tirion_fix","ms":12452,"code":1,"instruction":"Change the `total()` function to perform rounding once before adding up all the lines."}
-{"ts":"2026-12-16T20:16:11.523Z","kind":"checkpoint","issue":12,"superstep":4}
-{"ts":"2026-12-16T20:16:11.524Z","kind":"cycle.done","issue":12,"ms":54307,"answer":"[object Object]"}
-{"ts":"2026-12-16T20:16:17.527Z","kind":"cycle.start","issue":13,"title":"formatCurrency drops the amount for large numbers","resumed":false}
-{"ts":"2026-12-16T20:16:17.548Z","kind":"checkpoint","issue":13,"superstep":0}
-{"ts":"2026-12-16T20:16:17.552Z","kind":"tool.list_issues","count":6}
-{"ts":"2026-12-16T20:16:17.552Z","kind":"checkpoint","issue":13,"superstep":1}
-{"ts":"2026-12-16T20:16:22.460Z","kind":"checkpoint","issue":13,"superstep":2}
-{"ts":"2026-12-16T20:16:22.461Z","kind":"cycle.done","issue":13,"ms":4934,"answer":"[object Object]"}
-{"ts":"2026-12-16T20:16:28.463Z","kind":"cycle.start","issue":14,"title":"Document what summarise() prints, line by line","resumed":false}
-{"ts":"2026-12-16T20:16:28.465Z","kind":"checkpoint","issue":14,"superstep":0}
-{"ts":"2026-12-16T20:16:28.465Z","kind":"tool.list_issues","count":6}
-{"ts":"2026-12-16T20:16:28.465Z","kind":"checkpoint","issue":14,"superstep":1}
-{"ts":"2026-12-16T20:16:38.243Z","kind":"checkpoint","issue":14,"superstep":2}
-{"ts":"2026-12-16T20:16:38.244Z","kind":"cycle.done","issue":14,"ms":9781,"answer":"[object Object]"}
-{"ts":"2026-12-16T20:16:44.246Z","kind":"cycle.start","issue":15,"title":"groupByCategory loses entries whose category is an empty string","resumed":false}
-{"ts":"2026-12-16T20:16:44.247Z","kind":"checkpoint","issue":15,"superstep":0}
-{"ts":"2026-12-16T20:16:44.248Z","kind":"tool.list_issues","count":6}
-{"ts":"2026-12-16T20:16:44.248Z","kind":"checkpoint","issue":15,"superstep":1}
-{"ts":"2026-12-16T20:16:48.053Z","kind":"checkpoint","issue":15,"superstep":2}
-{"ts":"2026-12-16T20:16:48.054Z","kind":"cycle.done","issue":15,"ms":3808,"answer":"[object Object]"}
+{"ts":"2026-12-16T20:24:34.996Z","kind":"model.start","model":"/tmp/qwen.gguf","port":"9931"}
+{"ts":"2026-12-16T20:24:37.051Z","kind":"model.ready","baseUrl":"http://127.0.0.1:9931/v1"}
+{"ts":"2026-12-16T20:24:37.052Z","kind":"shift.start","hours":0.02,"cycleMinutes":0.1,"model":"openai-compatible:nemotron-free","issues":6,"resumed":false}
+{"ts":"2026-12-16T20:24:37.065Z","kind":"cycle.start","issue":12,"title":"total() is a cent off when a line has three decimals","resumed":false}
+{"ts":"2026-12-16T20:24:37.072Z","kind":"checkpoint","issue":12,"superstep":0}
+{"ts":"2026-12-16T20:24:37.074Z","kind":"tool.list_issues","count":6}
+{"ts":"2026-12-16T20:24:37.075Z","kind":"checkpoint","issue":12,"superstep":1}
+{"ts":"2026-12-16T20:24:41.411Z","kind":"checkpoint","issue":12,"superstep":2}
+{"ts":"2026-12-16T20:24:47.825Z","kind":"checkpoint","issue":12,"superstep":3}
+{"ts":"2026-12-16T20:25:33.689Z","kind":"tool.tirion_fix","ms":45863,"code":0,"instruction":"In the file defining `total()`, change it to sum the raw line amounts first and apply rounding only to the final sum, rather than rounding each line before addi"}
+{"ts":"2026-12-16T20:25:33.690Z","kind":"checkpoint","issue":12,"superstep":4}
+{"ts":"2026-12-16T20:25:33.743Z","kind":"tool.run_tests","ok":false,"passed":0,"failed":1}
+{"ts":"2026-12-16T20:25:33.745Z","kind":"checkpoint","issue":12,"superstep":5}
+{"ts":"2026-12-16T20:25:33.746Z","kind":"checkpoint","issue":12,"superstep":6}
+{"ts":"2026-12-16T20:25:33.747Z","kind":"checkpoint","issue":12,"superstep":6}
+{"ts":"2026-12-16T20:25:33.747Z","kind":"cycle.done","issue":12,"ms":56682,"answer":"[object Object]"}
+{"ts":"2026-12-16T20:25:39.750Z","kind":"cycle.start","issue":13,"title":"formatCurrency drops the amount for large numbers","resumed":false}
+{"ts":"2026-12-16T20:25:39.751Z","kind":"checkpoint","issue":13,"superstep":0}
+{"ts":"2026-12-16T20:25:39.753Z","kind":"tool.list_issues","count":6}
+{"ts":"2026-12-16T20:25:39.754Z","kind":"checkpoint","issue":13,"superstep":1}
+{"ts":"2026-12-16T20:25:47.034Z","kind":"checkpoint","issue":13,"superstep":2}
+{"ts":"2026-12-16T20:26:02.887Z","kind":"checkpoint","issue":13,"superstep":3}
