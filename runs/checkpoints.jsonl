@@ -1,0 +1,14 @@
+{"ts":"2026-12-16T18:50:51.073Z","issue":12,"phase":"after_superstep","superstep":0,"next":["backlog"]}
+{"ts":"2026-12-16T18:50:51.076Z","issue":12,"phase":"after_superstep","superstep":1,"next":["scout"]}
+{"ts":"2026-12-16T18:50:51.099Z","issue":12,"phase":"after_superstep","superstep":2,"next":["fixer"]}
+{"ts":"2026-12-16T18:50:51.102Z","issue":12,"phase":"after_superstep","superstep":3,"next":["tests"]}
+{"ts":"2026-12-16T18:50:51.156Z","issue":12,"phase":"after_superstep","superstep":4,"next":["final"]}
+{"ts":"2026-12-16T18:50:51.157Z","issue":12,"phase":"after_superstep","superstep":5,"next":[]}
+{"ts":"2026-12-16T18:50:51.158Z","issue":12,"phase":"finished","superstep":5,"next":[]}
+{"ts":"2026-12-16T18:51:05.103Z","issue":12,"phase":"after_superstep","superstep":0,"next":["backlog"]}
+{"ts":"2026-12-16T18:51:05.106Z","issue":12,"phase":"after_superstep","superstep":1,"next":["scout"]}
+{"ts":"2026-12-16T18:51:05.131Z","issue":12,"phase":"after_superstep","superstep":2,"next":["fixer"]}
+{"ts":"2026-12-16T18:51:05.135Z","issue":12,"phase":"after_superstep","superstep":3,"next":["tests"]}
+{"ts":"2026-12-16T18:51:05.195Z","issue":12,"phase":"after_superstep","superstep":4,"next":["final"]}
+{"ts":"2026-12-16T18:51:05.196Z","issue":12,"phase":"after_superstep","superstep":5,"next":[]}
+{"ts":"2026-12-16T18:51:05.197Z","issue":12,"phase":"finished","superstep":5,"next":[]}

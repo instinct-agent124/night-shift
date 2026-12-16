@@ -1,0 +1,18 @@
+{
+  "name": "night-shift",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An Omega agent crew that takes the overnight maintenance shift: triage the issue backlog, hand every fix to Tirion, run the tests, and leave a morning report.",
+  "license": "MIT",
+  "scripts": {
+    "night": "node src/night-shift.mjs",
+    "report": "node src/report.mjs",
+    "test": "node --test target/test"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.4.2",
+    "@future-agi/omega-sdk": "1.4.2",
+    "@future-agi/omega-memory": "1.4.2"
+  }
+}

@@ -1,0 +1,1 @@
+{ "name": "ledger-lite", "version": "0.3.0", "type": "module", "description": "A tiny ledger for a small team: entries in, totals and reports out.", "scripts": { "test": "node --test test" } }

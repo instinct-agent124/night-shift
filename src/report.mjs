@@ -1,0 +1,72 @@
+/**
+ * The morning report: what the crew did overnight, read straight from runs/night-shift.log.
+ */
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { RUNS } from "./tools.mjs";
+import { reporterSpec } from "./agents.mjs";
+import { runAgent } from "@future-agi/omega-core";
+
+const readLog = () => {
+  const file = join(RUNS, "night-shift.log");
+  if (!existsSync(file)) return [];
+  return readFileSync(file, "utf8").split("\n").filter(Boolean).map((line) => {
+    try { return JSON.parse(line); } catch { return { kind: "unparsed", raw: line }; }
+  });
+};
+
+export async function writeMorningReport({ model } = {}) {
+  const events = readLog();
+  const triaged = events.filter((e) => e.kind === "tool.save_triage");
+  const fixed = events.filter((e) => e.kind === "cycle.done");
+  const failed = events.filter((e) => e.kind === "cycle.error");
+  const tests = events.filter((e) => e.kind === "tool.run_tests");
+  const resumes = events.filter((e) => e.kind === "cycle.start" && e.resumed);
+  const lastTest = tests.at(-1);
+  const start = events.find((e) => e.kind === "shift.start");
+  const end = events.find((e) => e.kind === "shift.end");
+
+  const facts = [
+    `Shift: ${start?.ts ?? "unknown"} to ${end?.ts ?? new Date().toISOString()}`,
+    `Issues triaged: ${triaged.length} of ${start?.issues ?? "?"}`,
+    `Issues finished: ${fixed.length}${failed.length ? `, failed: ${failed.length}` : ""}`,
+    `Resumed from a checkpoint: ${resumes.length}`,
+    lastTest ? `Last test run: ${lastTest.passed} passed, ${lastTest.failed} failed` : "No test run recorded",
+    ...triaged.slice(-6).map((t) => `#${t.issueId}: ${t.type}/${t.priority}`)
+  ].join("\n");
+
+  let summary = "";
+  if (model) {
+    try {
+      const written = await runAgent(reporterSpec(model), `Write the morning report from these facts:\n${facts}`, { providers: [model] });
+      summary = String(written.content || "").trim();
+    } catch (error) {
+      summary = `(the reporter could not reach the model: ${error?.message || error})`;
+    }
+  }
+
+  const report = [
+    "# Morning report",
+    "",
+    summary || "_No model summary; the facts follow._",
+    "",
+    "## Facts",
+    "",
+    "```",
+    facts,
+    "```",
+    "",
+    `Full log: runs/night-shift.log (${events.length} events)`,
+    ""
+  ].join("\n");
+
+  if (!existsSync(join(process.cwd(), "report"))) mkdirSync(join(process.cwd(), "report"), { recursive: true });
+  writeFileSync(join(process.cwd(), "report", "morning.md"), report);
+  return report;
+}
+
+if (process.argv[1]?.endsWith("report.mjs")) {
+  const { createModel } = await import("./model.mjs");
+  await writeMorningReport({ model: process.env.OMEGA_MODEL ? createModel() : null });
+  console.log("wrote report/morning.md");
+}

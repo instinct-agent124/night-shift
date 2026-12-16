@@ -1,0 +1,33 @@
+/**
+ * ledger-lite: entries in, totals and reports out.
+ */
+
+export function addEntry(ledger, entry) {
+  if (!entry || typeof entry.amount !== "number") throw new TypeError("entry.amount must be a number");
+  return [...ledger, { category: "misc", ...entry }];
+}
+
+export function total(ledger) {
+  // Sums line by line, rounding each line first.
+  return ledger.reduce((sum, entry) => sum + Math.round(entry.amount * 100) / 100, 0);
+}
+
+export function formatCurrency(amount, currency = "INR") {
+  return `${currency} ${amount.toFixed(2)}`;
+}
+
+export function groupByCategory(ledger) {
+  const groups = {};
+  for (const entry of ledger) {
+    groups[entry.category] = groups[entry.category] || { category: entry.category, total: 0 };
+    groups[entry.category].total += entry.amount;
+  }
+  return groups;
+}
+
+export function summarise(ledger) {
+  const lines = Object.values(groupByCategory(ledger)).map(
+    (group) => `${group.category}: ${formatCurrency(group.total)}`
+  );
+  return `Total: ${formatCurrency(total(ledger))}\n${lines.join("\n")}`;
+}
