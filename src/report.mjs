@@ -17,7 +17,12 @@ const readLog = () => {
 
 export async function writeMorningReport({ model } = {}) {
   const events = readLog();
-  const triaged = events.filter((e) => e.kind === "tool.save_triage");
+  // Triage comes from runs/triage.jsonl, the file the crew actually reads back, not from log events:
+  // an attempt that was later dropped must not be counted as a triage.
+  const triageFile = join(RUNS, "triage.jsonl");
+  const triaged = existsSync(triageFile)
+    ? readFileSync(triageFile, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line))
+    : [];
   const fixed = events.filter((e) => e.kind === "cycle.done" && e.tests && typeof e.tests.ok === "boolean");
   const failed = events.filter((e) => e.kind === "cycle.error");
   const tests = events.filter((e) => e.kind === "tool.run_tests");
