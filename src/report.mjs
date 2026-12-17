@@ -30,6 +30,7 @@ export async function writeMorningReport({ model } = {}) {
   const quota = events.filter((e) => e.kind === "model.quota_exhausted");
   const leftForAPerson = events.filter((e) => e.kind === "tool.tirion_fix.skipped");
   const noChange = events.filter((e) => e.kind === "tool.tirion_fix.nochange");
+  const notes = events.filter((e) => e.kind === "note");
   const lastTest = tests.at(-1);
   const start = events.find((e) => e.kind === "shift.start");
   const end = events.find((e) => e.kind === "shift.end");
@@ -45,7 +46,12 @@ export async function writeMorningReport({ model } = {}) {
     ...(failed.length ? [`Cycles that failed: ${failed.length}`] : []),
     ...(voided.length ? [`Cycles voided after the fact (no tirion_fix and no test run): ${voided.length}`] : []),
     `Resumed from a checkpoint: ${resumes.length}`,
-    ...(leftForAPerson.length ? [`Issues left for a person (the crew made no change): ${leftForAPerson.length}`] : []),
+    ...(leftForAPerson.length
+      ? [`Issues left for a person (the crew made no change): ${leftForAPerson.map((skip) => {
+          const start = [...events].reverse().find((e) => e.kind === "cycle.start" && e.ts <= skip.ts);
+          return start ? `#${start.issue}` : "unknown";
+        }).join(", ")}`]
+      : []),
     ...(noChange.length ? [`Patches rejected because target/ did not change: ${noChange.length}`] : []),
     ...(quota.length ? [`Model quota: ran out at ${quota[0].ts}, resets ${quota[0].resetAt ?? "unknown"}`] : []),
     lastTest ? `Last test run: ${lastTest.passed} passed, ${lastTest.failed} failed` : "No test run recorded",
@@ -84,6 +90,7 @@ export async function writeMorningReport({ model } = {}) {
 
 if (process.argv[1]?.endsWith("report.mjs")) {
   const { createModel } = await import("./model.mjs");
-  await writeMorningReport({ model: process.env.OMEGA_MODEL ? createModel() : null });
+  // createModel() picks the hosted model when a key is set, the local server otherwise.
+  await writeMorningReport({ model: createModel() });
   console.log("wrote report/morning.md");
 }

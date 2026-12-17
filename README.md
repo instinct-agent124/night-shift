@@ -49,6 +49,10 @@ the evidence of the attempt.
 
 ## What the log shows
 
+The log runs from `2026-12-16T20:24Z` to `2026-12-17T02:36Z`, six hours and twelve minutes of real
+timestamps, and it keeps growing with every watch chunk. Inside that window: three Tirion hand-offs,
+six issues through the crew, thirty test runs, and a deliberate kill and restart.
+
 Counts are read from `runs/night-shift.log`, never typed by hand:
 
 - issues triaged by the scout
