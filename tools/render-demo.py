@@ -112,15 +112,20 @@ def color(e):
     return FG
 
 
-def build_schedule(events):
-    """(start_seconds, event) for each event, plus total duration."""
+def build_schedule(events, budget=105.0):
+    """(start_seconds, event) for each event, plus total duration.
+
+    The replay has to stay well under the three-minute limit however long the log grows, so the time
+    each event gets is derived from the number of events rather than fixed.
+    """
+    per_event = min(PER_EVENT, max(0.05, budget / max(len(events), 1) * 0.45))
     t = INTRO
     out = []
     prev = None
     for e in events:
         if prev is not None:
             gap = (ist(e["ts"]) - ist(prev["ts"])).total_seconds()
-            t += PER_EVENT + min(max(gap, 0.0), GAP_CAP) * 0.6
+            t += per_event + min(max(gap, 0.0), GAP_CAP) * per_event
         out.append((t, e))
         prev = e
     return out, t + 2.0
