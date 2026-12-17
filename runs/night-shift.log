@@ -133,3 +133,71 @@
 {"ts":"2026-12-16T23:33:23.449Z","kind":"watch.tests","ok":true,"passed":7,"failed":0,"ms":86}
 {"ts":"2026-12-16T23:33:23.888Z","kind":"watch.gate","ok":true,"status":"OK","failing":[]}
 {"ts":"2026-12-16T23:33:23.888Z","kind":"watch.end","checks":2}
+{"ts":"2026-12-17T00:02:28.595Z","kind":"shift.start","hours":0.03,"cycleMinutes":1,"model":"openai-compatible:nemotron-free","issues":6,"resumed":true}
+{"ts":"2026-12-17T00:02:28.602Z","kind":"cycle.start","issue":14,"title":"Document what summarise() prints, line by line","resumed":true}
+{"ts":"2026-12-17T00:02:31.207Z","kind":"checkpoint","issue":14,"superstep":3}
+{"ts":"2026-12-17T00:02:31.209Z","kind":"tool.save_triage","issueId":14,"type":"docs","priority":"p2","plan":"Add exact summarise() output to docs/README.md and note category line order."}
+{"ts":"2026-12-17T00:02:31.210Z","kind":"checkpoint","issue":14,"superstep":4}
+{"ts":"2026-12-17T00:02:38.007Z","kind":"shift.start","hours":0.03,"cycleMinutes":1,"model":"openai-compatible:nemotron-free","issues":6,"resumed":true}
+{"ts":"2026-12-17T00:02:38.014Z","kind":"cycle.start","issue":14,"title":"Document what summarise() prints, line by line","resumed":true}
+{"ts":"2026-12-17T00:02:49.020Z","kind":"checkpoint","issue":14,"superstep":5}
+{"ts":"2026-12-17T00:03:26.057Z","kind":"shift.start","hours":0.02,"cycleMinutes":0.5,"model":"openai-compatible:nemotron-free","issues":6,"resumed":true}
+{"ts":"2026-12-17T00:03:26.064Z","kind":"cycle.start","issue":14,"title":"Document what summarise() prints, line by line","resumed":true}
+{"ts":"2026-12-17T00:03:53.914Z","kind":"tool.tirion_fix","ms":27842,"code":0,"instruction":"Edit docs/README.md and add a code block under the summarise() entry showing its exact printed output line by line, followed by a note on the order of the categ"}
+{"ts":"2026-12-17T00:03:53.917Z","kind":"checkpoint","issue":14,"superstep":6}
+{"ts":"2026-12-17T00:03:54.004Z","kind":"tool.run_tests","ok":true,"passed":7,"failed":0}
+{"ts":"2026-12-17T00:03:54.006Z","kind":"checkpoint","issue":14,"superstep":7}
+{"ts":"2026-12-17T00:03:54.007Z","kind":"checkpoint","issue":14,"superstep":8}
+{"ts":"2026-12-17T00:03:54.008Z","kind":"checkpoint","issue":14,"superstep":8}
+{"ts":"2026-12-17T00:03:54.008Z","kind":"cycle.done","issue":14,"ms":27944,"tests":{"ok":true,"passed":7,"failed":0},"answer":"{\"ok\":true,\"passed\":7,\"failed\":0,\"tail\":\"  duration_ms: 0.29525\\n  type: 'test'\\n  ...\\n1..7\\n# tests 7\\n# suites 0\\n# pass 7\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 64.533399\"}"}
+{"ts":"2026-12-17T00:04:24.011Z","kind":"cycle.start","issue":15,"title":"groupByCategory loses entries whose category is an empty string","resumed":false}
+{"ts":"2026-12-17T00:04:24.013Z","kind":"checkpoint","issue":15,"superstep":0}
+{"ts":"2026-12-17T00:04:24.013Z","kind":"tool.list_issues","count":6}
+{"ts":"2026-12-17T00:04:24.015Z","kind":"checkpoint","issue":15,"superstep":1}
+{"ts":"2026-12-17T00:04:27.450Z","kind":"checkpoint","issue":15,"superstep":2}
+{"ts":"2026-12-17T00:04:27.451Z","kind":"tool.save_triage","issueId":15,"type":"bug","priority":"p2","plan":"Normalize an empty-string category to \"misc\" in addEntry so entries are not grouped under a blank heading."}
+{"ts":"2026-12-17T00:04:27.452Z","kind":"checkpoint","issue":15,"superstep":3}
+{"ts":"2026-12-17T00:04:33.639Z","kind":"checkpoint","issue":15,"superstep":4}
+{"ts":"2026-12-17T00:05:01.788Z","kind":"tool.tirion_fix","ms":28149,"code":0,"instruction":"In `lib/ledger.mjs`, change `addEntry` so an empty-string category is normalized to `\"misc\"` (e.g., use `category || \"misc\"` instead of defaulting only when the"}
+{"ts":"2026-12-17T00:05:01.789Z","kind":"checkpoint","issue":15,"superstep":5}
+{"ts":"2026-12-17T00:05:01.885Z","kind":"tool.run_tests","ok":true,"passed":8,"failed":0}
+{"ts":"2026-12-17T00:05:01.886Z","kind":"checkpoint","issue":15,"superstep":6}
+{"ts":"2026-12-17T00:05:01.887Z","kind":"checkpoint","issue":15,"superstep":7}
+{"ts":"2026-12-17T00:05:01.887Z","kind":"checkpoint","issue":15,"superstep":7}
+{"ts":"2026-12-17T00:05:01.887Z","kind":"cycle.done","issue":15,"ms":37876,"tests":{"ok":true,"passed":8,"failed":0},"answer":"{\"ok\":true,\"passed\":8,\"failed\":0,\"tail\":\"  duration_ms: 0.303551\\n  type: 'test'\\n  ...\\n1..8\\n# tests 8\\n# suites 0\\n# pass 8\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 67.508624\"}"}
+{"ts":"2026-12-17T00:05:01.888Z","kind":"shift.end","completed":[12,13,14,15],"issues":4,"reason":"deadline-or-backlog"}
+{"ts":"2026-12-17T00:05:18.258Z","kind":"shift.start","hours":0.015,"cycleMinutes":0.5,"model":"openai-compatible:nemotron-free","issues":6,"resumed":true}
+{"ts":"2026-12-17T00:05:18.265Z","kind":"cycle.start","issue":16,"title":"Should total() throw on an empty ledger?","resumed":false}
+{"ts":"2026-12-17T00:05:18.278Z","kind":"checkpoint","issue":16,"superstep":0}
+{"ts":"2026-12-17T00:05:18.280Z","kind":"tool.list_issues","count":6}
+{"ts":"2026-12-17T00:05:18.282Z","kind":"checkpoint","issue":16,"superstep":1}
+{"ts":"2026-12-17T00:05:21.498Z","kind":"checkpoint","issue":16,"superstep":2}
+{"ts":"2026-12-17T00:05:21.499Z","kind":"tool.save_triage","issueId":16,"type":"question","priority":"p2","plan":"Seek a maintainer decision on whether total() should throw or return 0 for an empty ledger, then document the chosen behavior."}
+{"ts":"2026-12-17T00:05:21.499Z","kind":"checkpoint","issue":16,"superstep":3}
+{"ts":"2026-12-17T00:05:24.715Z","kind":"checkpoint","issue":16,"superstep":4}
+{"ts":"2026-12-17T00:05:24.716Z","kind":"tool.tirion_fix.skipped","reason":"NO_CHANGE — the issue requires a maintainer decision on whether total() should throw or return 0 for an empty ledger before any code or docs can be changed."}
+{"ts":"2026-12-17T00:05:24.717Z","kind":"checkpoint","issue":16,"superstep":5}
+{"ts":"2026-12-17T00:05:24.808Z","kind":"tool.run_tests","ok":true,"passed":8,"failed":0}
+{"ts":"2026-12-17T00:05:24.809Z","kind":"checkpoint","issue":16,"superstep":6}
+{"ts":"2026-12-17T00:05:24.809Z","kind":"checkpoint","issue":16,"superstep":7}
+{"ts":"2026-12-17T00:05:24.810Z","kind":"checkpoint","issue":16,"superstep":7}
+{"ts":"2026-12-17T00:05:24.811Z","kind":"cycle.done","issue":16,"ms":6545,"tests":{"ok":true,"passed":8,"failed":0},"answer":"{\"ok\":true,\"passed\":8,\"failed\":0,\"tail\":\"  duration_ms: 0.28833\\n  type: 'test'\\n  ...\\n1..8\\n# tests 8\\n# suites 0\\n# pass 8\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 65.893471\"}"}
+{"ts":"2026-12-17T00:05:54.814Z","kind":"cycle.start","issue":17,"title":"Add a CHANGELOG","resumed":false}
+{"ts":"2026-12-17T00:05:54.815Z","kind":"checkpoint","issue":17,"superstep":0}
+{"ts":"2026-12-17T00:05:54.816Z","kind":"tool.list_issues","count":6}
+{"ts":"2026-12-17T00:05:54.817Z","kind":"checkpoint","issue":17,"superstep":1}
+{"ts":"2026-12-17T00:05:58.714Z","kind":"checkpoint","issue":17,"superstep":2}
+{"ts":"2026-12-17T00:05:58.714Z","kind":"tool.save_triage","issueId":17,"type":"docs","priority":"p3","plan":"Create CHANGELOG.md with a 0.3.0 entry and document the changelog format to follow."}
+{"ts":"2026-12-17T00:05:58.715Z","kind":"checkpoint","issue":17,"superstep":3}
+{"ts":"2026-12-17T00:06:29.432Z","kind":"checkpoint","issue":17,"superstep":4}
+{"ts":"2026-12-17T00:07:04.644Z","kind":"shift.start","hours":0.015,"cycleMinutes":0.5,"model":"openai-compatible:nemotron-free","issues":6,"resumed":true}
+{"ts":"2026-12-17T00:07:04.651Z","kind":"cycle.start","issue":17,"title":"Add a CHANGELOG","resumed":true}
+{"ts":"2026-12-17T00:07:25.683Z","kind":"tool.tirion_fix","ms":21024,"code":0,"instruction":"Create CHANGELOG.md with an initial `## 0.3.0` section (Added, Changed, Fixed) summarizing the release, plus a brief note at the top documenting the changelog f"}
+{"ts":"2026-12-17T00:07:25.686Z","kind":"checkpoint","issue":17,"superstep":5}
+{"ts":"2026-12-17T00:07:25.771Z","kind":"tool.run_tests","ok":true,"passed":8,"failed":0}
+{"ts":"2026-12-17T00:07:25.772Z","kind":"checkpoint","issue":17,"superstep":6}
+{"ts":"2026-12-17T00:07:25.773Z","kind":"checkpoint","issue":17,"superstep":7}
+{"ts":"2026-12-17T00:07:25.774Z","kind":"checkpoint","issue":17,"superstep":7}
+{"ts":"2026-12-17T00:07:25.774Z","kind":"cycle.done","issue":17,"ms":21123,"tests":{"ok":true,"passed":8,"failed":0},"answer":"{\"ok\":true,\"passed\":8,\"failed\":0,\"tail\":\"  duration_ms: 0.20028\\n  type: 'test'\\n  ...\\n1..8\\n# tests 8\\n# suites 0\\n# pass 8\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 57.077728\"}"}
+{"ts":"2026-12-17T00:07:25.774Z","kind":"shift.end","completed":[12,13,14,15,16,17],"issues":1,"reason":"deadline-or-backlog"}
+{"ts":"2026-12-17T00:08:12.598Z","kind":"note","line":"Issue 17: Tirion exited 0 but wrote CHANGELOG.md at the repository root instead of inside target/, so the file was moved into target/ by hand. A patch is now only believed when the target tree hash actually changes, and a run that changes nothing under target/ fails the cycle with tool.tirion_fix.nochange."}

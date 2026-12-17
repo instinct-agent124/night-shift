@@ -5,16 +5,21 @@ _No model summary; the facts follow._
 ## Facts
 
 ```
-Log spans: 2026-12-16T20:24:34.996Z to 2026-12-16T23:33:23.888Z (135 events)
-Issues triaged: 2 of 6
-Issues finished: 2 of which 1 with a passing test run
+Log spans: 2026-12-16T20:24:34.996Z to 2026-12-17T00:08:12.598Z (203 events)
+Issues triaged: 6 of 6
+Issues finished: 6 of which 5 with a passing test run
 Cycles that failed: 1
 Cycles voided after the fact (no tirion_fix and no test run): 3
-Resumed from a checkpoint: 1
+Resumed from a checkpoint: 5
+Issues left for a person (the crew made no change): 1
 Model quota: ran out at 2026-12-16T20:44:41.556Z, resets 2026-12-17T00:00:00.000Z
-Last test run: 7 passed, 0 failed
+Last test run: 8 passed, 0 failed
 #12: bug/p1
 #13: bug/p1
+#14: docs/p2
+#15: bug/p2
+#16: question/p2
+#17: docs/p3
 ```
 
-Full log: runs/night-shift.log (135 events)
+Full log: runs/night-shift.log (203 events)

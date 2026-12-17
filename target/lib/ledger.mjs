@@ -4,7 +4,8 @@
 
 export function addEntry(ledger, entry) {
   if (!entry || typeof entry.amount !== "number") throw new TypeError("entry.amount must be a number");
-  return [...ledger, { category: "misc", ...entry }];
+  const category = entry.category || "misc";
+  return [...ledger, { ...entry, category }];
 }
 
 export function total(ledger) {

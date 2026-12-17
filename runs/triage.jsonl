@@ -1,2 +1,6 @@
 {"ts": "2026-12-16T20:25:33.746Z", "issueId": 12, "type": "bug", "priority": "p1", "plan": "Change total() to sum the raw line amounts first and apply rounding only to the final sum."}
 {"ts": "2026-12-16T20:42:28.501Z", "issueId": 13, "type": "bug", "priority": "p1", "plan": "Add thousands separators to formatCurrency for large numbers and handle undefined input without throwing."}
+{"ts":"2026-12-17T00:02:31.209Z","issueId":14,"type":"docs","priority":"p2","plan":"Add exact summarise() output to docs/README.md and note category line order."}
+{"ts":"2026-12-17T00:04:27.451Z","issueId":15,"type":"bug","priority":"p2","plan":"Normalize an empty-string category to \"misc\" in addEntry so entries are not grouped under a blank heading."}
+{"ts":"2026-12-17T00:05:21.498Z","issueId":16,"type":"question","priority":"p2","plan":"Seek a maintainer decision on whether total() should throw or return 0 for an empty ledger, then document the chosen behavior."}
+{"ts":"2026-12-17T00:05:58.714Z","issueId":17,"type":"docs","priority":"p3","plan":"Create CHANGELOG.md with a 0.3.0 entry and document the changelog format to follow."}

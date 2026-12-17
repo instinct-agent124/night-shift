@@ -7,6 +7,14 @@ test("adds entries with a default category", () => {
   assert.equal(ledger[0].category, "misc");
 });
 
+test("groups an empty-string category under misc", () => {
+  const ledger = addEntry([], { amount: 10, category: "" });
+  assert.equal(ledger[0].category, "misc");
+  const groups = groupByCategory(ledger);
+  assert.ok(groups.misc);
+  assert.equal(Object.keys(groups).length, 1);
+});
+
 test("rejects an entry without a numeric amount", () => {
   assert.throws(() => addEntry([], { amount: "10" }), TypeError);
 });

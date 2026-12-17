@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tool } from "@future-agi/omega-core";
 
@@ -10,6 +10,22 @@ export const RUNS = join(ROOT, "runs");
 
 const nowIso = () => new Date().toISOString();
 const ensure = (dir) => { if (!existsSync(dir)) mkdirSync(dir, { recursive: true }); };
+
+/** A hash of the maintained project's files, so a patch that changed nothing can be told apart from one that did. */
+function treeHash(dir = TARGET) {
+  const hash = createHash("sha256");
+  const walk = (current, prefix) => {
+    for (const name of readdirSync(current).sort()) {
+      if (name === "node_modules" || name.startsWith(".")) continue;
+      const full = join(current, name);
+      const info = statSync(full);
+      if (info.isDirectory()) walk(full, `${prefix}${name}/`);
+      else hash.update(`${prefix}${name}:${info.size}:`).update(readFileSync(full));
+    }
+  };
+  walk(dir, "");
+  return hash.digest("hex");
+}
 
 export function logEvent(kind, fields = {}) {
   ensure(RUNS);
@@ -108,6 +124,7 @@ export function createTools({ issueDir = join(RUNS, "work") } = {}) {
         return { changed: false, reason: String(instruction).slice(0, 400) };
       }
       const started = Date.now();
+      const before = treeHash();
       const cacheDir = join(RUNS, "tirion-cache");
       ensure(cacheDir);
       const cacheFile = join(cacheDir, createHash("sha256").update(instruction).digest("hex") + ".json");
@@ -125,6 +142,12 @@ export function createTools({ issueDir = join(RUNS, "work") } = {}) {
       logEvent("tool.tirion_fix", { ms: Date.now() - started, code: run.status, instruction: instruction.slice(0, 160) });
       if (run.error) throw new Error(`tirion did not run: ${run.error.message}`);
       if (run.status !== 0) throw new Error(`tirion exited ${run.status}: ${err}`);
+      // Tirion exiting 0 is not proof it changed the project. One run created its file at the repository
+      // root instead of inside target/, so a patch is only believed when target/ actually changed.
+      if (treeHash() === before) {
+        logEvent("tool.tirion_fix.nochange", { ms: Date.now() - started, instruction: instruction.slice(0, 160) });
+        throw new Error("tirion exited 0 but nothing under target/ changed; the instruction may have been applied somewhere else");
+      }
       const result = { changed: true, exitCode: run.status, answer: out };
       writeFileSync(cacheFile, JSON.stringify(result));
       return result;
