@@ -5,7 +5,7 @@
 ## Facts
 
 ```
-Log spans: 2026-12-16T20:24:34.996Z to 2026-12-17T06:25:24.289Z (277 events)
+Log spans: 2026-12-16T20:24:34.996Z to 2026-12-17T08:26:07.833Z (283 events)
 Issues triaged: 6 of 6
 Issues finished: 6 of which 5 with a passing test run
 Cycles that failed: 1
@@ -22,4 +22,4 @@ Last test run: 8 passed, 0 failed
 #17: docs/p3
 ```
 
-Full log: runs/night-shift.log (277 events)
+Full log: runs/night-shift.log (283 events)
